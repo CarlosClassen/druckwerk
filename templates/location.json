@@ -1,0 +1,90 @@
+{
+  "id": "location",
+  "name": "GRID / location",
+  "description": "Storage coordinates and location identifier.",
+  "tapes": [
+    9,
+    12,
+    18,
+    24
+  ],
+  "default_tape": 12,
+  "length_mm": 42,
+  "min_length_mm": 30,
+  "max_length_mm": 160,
+  "fields": [
+    {
+      "id": "zone",
+      "label": "Zone",
+      "example": "F02",
+      "max_chars": 8,
+      "required": true
+    },
+    {
+      "id": "position",
+      "label": "Position",
+      "example": "B / 07",
+      "max_chars": 18,
+      "required": true
+    },
+    {
+      "id": "description",
+      "label": "Description",
+      "example": "FREEZER",
+      "max_chars": 24,
+      "required": true
+    }
+  ],
+  "elements": [
+    {
+      "type": "rect",
+      "box": [
+        0,
+        0,
+        0.3,
+        1
+      ]
+    },
+    {
+      "type": "text",
+      "value": "{zone}",
+      "box": [
+        0.01,
+        0.04,
+        0.28,
+        0.92
+      ],
+      "font": "mono-bold",
+      "min_size": 8,
+      "max_size": 54,
+      "white": true,
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "value": "{position}",
+      "box": [
+        0.34,
+        0,
+        0.65,
+        0.6
+      ],
+      "font": "mono-bold",
+      "min_size": 8,
+      "max_size": 50
+    },
+    {
+      "type": "text",
+      "value": "{description}",
+      "box": [
+        0.34,
+        0.66,
+        0.65,
+        0.34
+      ],
+      "font": "sans",
+      "min_size": 8,
+      "max_size": 20
+    }
+  ]
+}

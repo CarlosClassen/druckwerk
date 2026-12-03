@@ -1,0 +1,14 @@
+/target/
+/dist/
+/vendor/
+/.cargo/config.toml
+.env
+.env.*
+*.log
+*.jsonl
+*.png
+.DS_Store
+.idea/
+.vscode/
+__pycache__/
+*.pyc

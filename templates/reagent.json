@@ -1,0 +1,85 @@
+{
+  "id": "reagent",
+  "name": "CHEM / reagent",
+  "description": "Reagent name, concentration and preparation date; not a regulatory hazard label.",
+  "tapes": [
+    9,
+    12,
+    18,
+    24
+  ],
+  "default_tape": 12,
+  "length_mm": 45,
+  "min_length_mm": 30,
+  "max_length_mm": 160,
+  "fields": [
+    {
+      "id": "name",
+      "label": "Reagent",
+      "example": "TRIS",
+      "max_chars": 32,
+      "required": true
+    },
+    {
+      "id": "concentration",
+      "label": "Concentration",
+      "example": "1 M / pH 8.0",
+      "max_chars": 32,
+      "required": true
+    },
+    {
+      "id": "date",
+      "label": "Prepared",
+      "example": "2026-12-03",
+      "max_chars": 10,
+      "required": false,
+      "default": "@today"
+    }
+  ],
+  "elements": [
+    {
+      "type": "rect",
+      "box": [
+        0,
+        0,
+        0.025,
+        1
+      ]
+    },
+    {
+      "type": "text",
+      "value": "{name}",
+      "box": [
+        0.05,
+        0,
+        0.94,
+        0.46
+      ],
+      "font": "sans-bold",
+      "min_size": 8,
+      "max_size": 50
+    },
+    {
+      "type": "rect",
+      "box": [
+        0.05,
+        0.48,
+        0.94,
+        0.025
+      ]
+    },
+    {
+      "type": "text",
+      "value": "{concentration}  {date}",
+      "box": [
+        0.05,
+        0.56,
+        0.94,
+        0.44
+      ],
+      "font": "mono",
+      "min_size": 8,
+      "max_size": 20
+    }
+  ]
+}

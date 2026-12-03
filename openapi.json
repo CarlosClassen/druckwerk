@@ -1,0 +1,758 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "DRUCKWERK",
+    "version": "1.0",
+    "description": "Local label printing automation. HTTP errors never imply it is safe to retry a physical print. NO CUT suppresses intermediate cuts; both modes request final feed."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8765"
+    }
+  ],
+  "security": [
+    {
+      "basicAuth": []
+    },
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/version": {
+      "get": {
+        "summary": "Version and implemented printer profiles",
+        "responses": {
+          "200": {
+            "description": "JSON result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, busy or printer error"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Invalid host or origin"
+          }
+        }
+      }
+    },
+    "/api/templates": {
+      "get": {
+        "summary": "List templates and tape widths",
+        "responses": {
+          "200": {
+            "description": "JSON result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, busy or printer error"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Invalid host or origin"
+          }
+        }
+      }
+    },
+    "/api/status": {
+      "post": {
+        "summary": "Query printer status",
+        "responses": {
+          "200": {
+            "description": "JSON result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, busy or printer error"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Invalid host or origin"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Druckwerk-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/preview": {
+      "post": {
+        "summary": "Render a label proof",
+        "responses": {
+          "200": {
+            "description": "JSON result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, busy or printer error"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Invalid host or origin"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Druckwerk-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Job"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dry-run": {
+      "post": {
+        "summary": "Validate print and cut plan without USB",
+        "responses": {
+          "200": {
+            "description": "JSON result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, busy or printer error"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Invalid host or origin"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Druckwerk-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Print"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/print": {
+      "post": {
+        "summary": "Submit a physical print job (no automatic retry)",
+        "responses": {
+          "200": {
+            "description": "JSON result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, busy or printer error"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Invalid host or origin"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Druckwerk-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Print"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/templates/preview": {
+      "post": {
+        "summary": "Render an unsaved template using its examples",
+        "responses": {
+          "200": {
+            "description": "JSON result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, busy or printer error"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Invalid host or origin"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Druckwerk-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Template"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/templates/save": {
+      "post": {
+        "summary": "Validate and persist a custom template",
+        "responses": {
+          "200": {
+            "description": "JSON result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, busy or printer error"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Invalid host or origin"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Druckwerk-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "template"
+                ],
+                "properties": {
+                  "template": {
+                    "$ref": "#/components/schemas/Template"
+                  },
+                  "overwrite": {
+                    "type": "boolean",
+                    "default": false
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/logs": {
+      "get": {
+        "summary": "Read ordered journal entries after a cursor",
+        "responses": {
+          "200": {
+            "description": "JSON result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, busy or printer error"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Invalid host or origin"
+          }
+        },
+        "parameters": [
+          {
+            "name": "after",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          }
+        ]
+      }
+    },
+    "/api/openapi": {
+      "get": {
+        "summary": "Read this specification",
+        "responses": {
+          "200": {
+            "description": "JSON result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, busy or printer error"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Invalid host or origin"
+          }
+        }
+      }
+    },
+    "/api/templates/archive": {
+      "post": {
+        "summary": "Archive or restore a template without deleting it",
+        "responses": {
+          "200": {
+            "description": "JSON result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, busy or printer error"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Invalid host or origin"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Druckwerk-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "archived"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "archived": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/logs/export": {
+      "get": {
+        "summary": "Download retained journal including raw wire events (JSON Lines)",
+        "responses": {
+          "200": {
+            "description": "Retained in-memory journal, not all historical disk files",
+            "content": {
+              "application/x-ndjson": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          }
+        }
+      }
+    },
+    "/api/printers": {
+      "get": {
+        "summary": "Discover Brother USB devices and implemented printer profiles without sending commands",
+        "responses": {
+          "200": {
+            "description": "JSON result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, busy or printer error"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Invalid host or origin"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "basicAuth": {
+        "type": "http",
+        "scheme": "basic",
+        "description": "User druckwerk, shared password"
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Same shared password, not a JWT"
+      }
+    },
+    "schemas": {
+      "Job": {
+        "type": "object",
+        "required": [
+          "template"
+        ],
+        "properties": {
+          "template": {
+            "type": "string"
+          },
+          "tape": {
+            "type": "number",
+            "enum": [
+              3.5,
+              6,
+              9,
+              12,
+              18,
+              24
+            ]
+          },
+          "length": {
+            "type": "number"
+          },
+          "fields": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Print": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Job"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "copies": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20,
+                "default": 1
+              },
+              "cut": {
+                "type": "string",
+                "enum": [
+                  "cut",
+                  "no-cut"
+                ],
+                "default": "cut"
+              },
+              "confirm": {
+                "type": "boolean",
+                "description": "Must be true for /api/print"
+              }
+            }
+          }
+        ]
+      },
+      "Template": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description",
+          "tapes",
+          "default_tape",
+          "length_mm",
+          "min_length_mm",
+          "max_length_mm",
+          "fields",
+          "elements"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "tapes": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "default_tape": {
+            "type": "number"
+          },
+          "length_mm": {
+            "type": "number"
+          },
+          "min_length_mm": {
+            "type": "number"
+          },
+          "max_length_mm": {
+            "type": "number"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "label"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "example": {
+                  "type": "string"
+                },
+                "default": {
+                  "type": "string"
+                },
+                "max_chars": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "elements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "type",
+                "box"
+              ],
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "rect",
+                    "matrix"
+                  ]
+                },
+                "box": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "value": {
+                  "type": "string"
+                },
+                "field": {
+                  "type": "string"
+                },
+                "font": {
+                  "type": "string"
+                },
+                "align": {
+                  "type": "string"
+                },
+                "white": {
+                  "type": "boolean"
+                },
+                "min_size": {
+                  "type": "integer"
+                },
+                "max_size": {
+                  "type": "integer"
+                },
+                "module": {
+                  "type": "integer"
+                },
+                "quiet": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
