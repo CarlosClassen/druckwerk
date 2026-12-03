@@ -1,0 +1,81 @@
+DRUCKWERK - label printing automation
+
+Project license: GNU General Public License, version 3 only (GPL-3.0-only).
+See LICENSE. This is the intended release license, subject to the maintainer
+confirming the right to distribute the work. No individual DRUCKWERK
+copyright holder is asserted here without confirmation. Contributors retain
+any applicable rights in their own contributions.
+
+ACKNOWLEDGMENTS AND PROTOCOL PROVENANCE
+
+Thanks to Dominic Radermacher and the ptouch-print contributors for the
+reverse engineering, device tables, raster protocol and printer testing
+that made this project possible.
+  Upstream: https://git.familie-radermacher.ch/linux/ptouch-print.git
+  Mirror: https://github.com/schulzh/ptouch-print
+  libptouch.c, revision f1c34dd0d4e3bf89851f74a765ba4aca60fdfcc4:
+  Copyright (C) 2013-2025 Dominic Radermacher.
+  Earlier referenced revision 98541a6f6148633e057a3a6d11e0155d2cb5438b:
+  Copyright (C) 2013-2019 Dominic Radermacher.
+  Both inspected headers specify GNU GPL version 3, with no or-later clause.
+  Additional device-table and mode-flag reference for experimental profiles:
+  https://git.netm.ch/m/ptouch-print/src/commit/41c4af0d0dae2310b4d4cee74b3c427d8144e897/src/libptouch.c
+  Copyright (C) 2013-2026 Dominic Radermacher; GPL version 3.
+  Mirror source header (2013-2020) and AUTHORS:
+  https://github.com/schulzh/ptouch-print/blob/master/src/libptouch.c
+  https://github.com/schulzh/ptouch-print/blob/master/AUTHORS
+  Pre-cut hardware validation: upstream revision
+  54e046f190b2ee909ce39d738cd2e5f6dea070dd (2026-09-12).
+  https://git.netm.ch/m/ptouch-print/src/commit/54e046f190b2ee909ce39d738cd2e5f6dea070dd
+
+Thanks to Huang Rui (vowstar) and ptouch-rs contributors for the Rust driver
+and protocol/lifecycle references. Its device and raster layers are declared
+GPL-3.0-or-later by that project; some other components are MIT.
+  Copyright 2026 Huang Rui (upstream NOTICE).
+  https://github.com/vowstar/ptouch-rs
+  https://github.com/vowstar/ptouch-rs/blob/main/NOTICE
+
+Thanks to Mannes Brak and the thermal-label/brother-ql contributors for their
+protocol documentation, consulted for status/event field conventions.
+  Copyright (c) 2026 Mannes Brak (upstream MIT license).
+  https://github.com/thermal-label/brother-ql
+  https://thermal-label.github.io/brother-ql/protocol/pt
+  https://github.com/thermal-label/brother-ql/blob/main/LICENSE
+
+Thanks to Brother for the published printer documentation and hardware.
+Brother and P-touch are marks of their respective owners. DRUCKWERK is an
+independent project, not affiliated with or endorsed by Brother.
+
+The Rust transport and renderer were written for DRUCKWERK with the above
+references; no upstream source tree was vendored or linked as a printer
+driver. This is not a clean-room implementation or a verified assertion that
+no protectable expression was adapted. PROTOCOL.md identifies the consulted
+revisions and the relevant wire commands. Preserve all applicable upstream
+notices and obtain permission for any material not covered by the license.
+The GPL-3.0-only choice avoids asserting a later-version grant that the
+referenced ptouch-print headers do not give. It does not settle provenance
+or ownership by itself. See RELEASING.md before public distribution.
+
+RUNTIME AND BUILD DEPENDENCIES
+
+Thanks to David Cuddeback, Ilya Averyanov and the rusb/libusb1-sys contributors
+for Rust USB bindings (MIT; exact crate notices govern).
+  https://github.com/a1ien/rusb
+  https://github.com/a1ien/rusb/blob/master/LICENSE
+
+Thanks to the libusb maintainers and contributors for cross-platform USB.
+  https://github.com/libusb/libusb
+  https://github.com/libusb/libusb/blob/master/COPYING
+  libusb is built as a vendored native dependency; LGPL-2.1-or-later applies
+  to the relevant library files, with exact per-file notices governing.
+  See LICENSE-LGPL-2.1. Static linking requires a compliant source/relinking
+  path; the draft release includes matching dependency source and build
+  instructions for review. Do not publish binaries without checking this.
+
+All dependencies retain their own licenses and copyright notices. The
+resolved dependency inventory and original notices are generated during CI
+and the matching source archive includes the vendored crate sources.
+DejaVu fonts are installed separately; no font binaries are included.
+Thanks to the DejaVu font project: https://dejavu-fonts.github.io/.
+
+No warranty. See LICENSE.

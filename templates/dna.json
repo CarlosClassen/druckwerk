@@ -1,0 +1,107 @@
+{
+  "id": "dna",
+  "name": "DNA / construct",
+  "description": "DNA or plasmid inventory, with an ECC200 identifier.",
+  "tapes": [
+    12,
+    18,
+    24
+  ],
+  "default_tape": 12,
+  "length_mm": 40,
+  "min_length_mm": 35,
+  "max_length_mm": 160,
+  "fields": [
+    {
+      "id": "id",
+      "label": "Sample ID",
+      "example": "DNA042",
+      "max_chars": 12,
+      "required": true
+    },
+    {
+      "id": "name",
+      "label": "Construct",
+      "example": "pUC19",
+      "max_chars": 32,
+      "required": true
+    },
+    {
+      "id": "concentration",
+      "label": "Concentration",
+      "example": "50 ng/uL",
+      "max_chars": 22,
+      "required": true
+    },
+    {
+      "id": "date",
+      "label": "Date",
+      "example": "2026-12-03",
+      "max_chars": 10,
+      "required": false,
+      "default": "@today"
+    }
+  ],
+  "elements": [
+    {
+      "type": "matrix",
+      "field": "id",
+      "box": [
+        0,
+        0,
+        0.26,
+        1
+      ],
+      "module": 3,
+      "quiet": 2
+    },
+    {
+      "type": "text",
+      "value": "{name}",
+      "box": [
+        0.29,
+        0,
+        0.7,
+        0.4
+      ],
+      "font": "sans-bold",
+      "min_size": 8,
+      "max_size": 50
+    },
+    {
+      "type": "rect",
+      "box": [
+        0.29,
+        0.43,
+        0.7,
+        0.03
+      ]
+    },
+    {
+      "type": "text",
+      "value": "{id} / {concentration}",
+      "box": [
+        0.29,
+        0.49,
+        0.7,
+        0.25
+      ],
+      "font": "mono",
+      "min_size": 8,
+      "max_size": 18
+    },
+    {
+      "type": "text",
+      "value": "{date}",
+      "box": [
+        0.29,
+        0.78,
+        0.7,
+        0.22
+      ],
+      "font": "mono",
+      "min_size": 8,
+      "max_size": 14
+    }
+  ]
+}

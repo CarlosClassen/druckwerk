@@ -1,0 +1,17 @@
+{
+  "id": "microbiology", "name": "MICRO / specimen", "description": "Sample ID, ECC200 Data Matrix, description and date. 12 mm only.",
+  "tapes": [12], "default_tape": 12, "length_mm": 32, "min_length_mm": 29, "max_length_mm": 80,
+  "fields": [
+    {"id":"id", "label":"Sample ID", "required":true, "example":"S427B19A", "max_chars":24},
+    {"id":"description", "label":"Organism / construct", "required":true, "example":"E. coli / pUC19", "max_chars":45},
+    {"id":"date", "label":"Date / ISO", "default":"@today", "example":"2026-12-02", "max_chars":10},
+    {"id":"note", "label":"Short note", "default":"", "example":"A01", "max_chars":14}
+  ],
+  "elements": [
+    {"type":"matrix", "field":"id", "box":[0.00,0,0.31,1], "module":3, "quiet":2},
+    {"type":"text", "value":"{id}", "box":[0.34,0.02,0.65,0.37], "font":"mono-bold", "min_size":12,"max_size":26},
+    {"type":"rect", "box":[0.34,0.43,0.65,0.025]},
+    {"type":"text", "value":"{description}", "box":[0.34,0.49,0.65,0.26], "font":"sans", "min_size":9,"max_size":17},
+    {"type":"text", "value":"{date}  {note}", "box":[0.34,0.78,0.65,0.22], "font":"mono", "min_size":8,"max_size":13}
+  ]
+}

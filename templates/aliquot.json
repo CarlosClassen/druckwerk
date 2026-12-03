@@ -1,0 +1,90 @@
+{
+  "id": "aliquot",
+  "name": "SAMPLE / aliquot",
+  "description": "Parent sample, aliquot number and short detail.",
+  "tapes": [
+    9,
+    12,
+    18,
+    24
+  ],
+  "default_tape": 12,
+  "length_mm": 36,
+  "min_length_mm": 26,
+  "max_length_mm": 160,
+  "fields": [
+    {
+      "id": "parent",
+      "label": "Parent ID",
+      "example": "S427B19A",
+      "max_chars": 16,
+      "required": true
+    },
+    {
+      "id": "aliquot",
+      "label": "Aliquot",
+      "example": "A03",
+      "max_chars": 6,
+      "required": true
+    },
+    {
+      "id": "detail",
+      "label": "Detail",
+      "example": "100 uL",
+      "max_chars": 22,
+      "required": false
+    }
+  ],
+  "elements": [
+    {
+      "type": "rect",
+      "box": [
+        0,
+        0,
+        0.25,
+        1
+      ]
+    },
+    {
+      "type": "text",
+      "value": "{aliquot}",
+      "box": [
+        0.01,
+        0.02,
+        0.23,
+        0.96
+      ],
+      "font": "mono-bold",
+      "min_size": 8,
+      "max_size": 44,
+      "align": "center",
+      "white": true
+    },
+    {
+      "type": "text",
+      "value": "{parent}",
+      "box": [
+        0.29,
+        0,
+        0.7,
+        0.57
+      ],
+      "font": "mono-bold",
+      "min_size": 8,
+      "max_size": 40
+    },
+    {
+      "type": "text",
+      "value": "{detail}",
+      "box": [
+        0.29,
+        0.64,
+        0.7,
+        0.36
+      ],
+      "font": "sans",
+      "min_size": 8,
+      "max_size": 22
+    }
+  ]
+}

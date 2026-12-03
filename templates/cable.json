@@ -1,0 +1,71 @@
+{
+  "id": "cable",
+  "name": "LINK / cable",
+  "description": "Two-end cable or connection identifier.",
+  "tapes": [
+    6,
+    9,
+    12,
+    18,
+    24
+  ],
+  "default_tape": 6,
+  "length_mm": 40,
+  "min_length_mm": 24,
+  "max_length_mm": 160,
+  "fields": [
+    {
+      "id": "from",
+      "label": "Source",
+      "example": "USB01",
+      "max_chars": 16,
+      "required": true
+    },
+    {
+      "id": "to",
+      "label": "Destination",
+      "example": "LABPC",
+      "max_chars": 16,
+      "required": true
+    }
+  ],
+  "elements": [
+    {
+      "type": "text",
+      "value": "{from}",
+      "box": [
+        0,
+        0,
+        0.43,
+        1
+      ],
+      "font": "mono-bold",
+      "min_size": 8,
+      "max_size": 48,
+      "align": "center"
+    },
+    {
+      "type": "rect",
+      "box": [
+        0.47,
+        0.1,
+        0.06,
+        0.8
+      ]
+    },
+    {
+      "type": "text",
+      "value": "{to}",
+      "box": [
+        0.57,
+        0,
+        0.43,
+        1
+      ],
+      "font": "mono-bold",
+      "min_size": 8,
+      "max_size": 48,
+      "align": "center"
+    }
+  ]
+}

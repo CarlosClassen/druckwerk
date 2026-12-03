@@ -1,0 +1,71 @@
+{
+  "id": "date",
+  "name": "TIME / date",
+  "description": "Simple preparation, opening or expiry date.",
+  "tapes": [
+    3.5,
+    6,
+    9,
+    12,
+    18,
+    24
+  ],
+  "default_tape": 9,
+  "length_mm": 42,
+  "min_length_mm": 25,
+  "max_length_mm": 160,
+  "fields": [
+    {
+      "id": "kind",
+      "label": "Type",
+      "example": "OPENED",
+      "max_chars": 16,
+      "required": true
+    },
+    {
+      "id": "date",
+      "label": "Date",
+      "example": "2026-12-03",
+      "max_chars": 10,
+      "required": true,
+      "default": "@today"
+    }
+  ],
+  "elements": [
+    {
+      "type": "text",
+      "value": "{kind}",
+      "box": [
+        0,
+        0,
+        0.31,
+        1
+      ],
+      "font": "mono-bold",
+      "min_size": 7,
+      "max_size": 32
+    },
+    {
+      "type": "rect",
+      "box": [
+        0.34,
+        0.1,
+        0.02,
+        0.8
+      ]
+    },
+    {
+      "type": "text",
+      "value": "{date}",
+      "box": [
+        0.39,
+        0,
+        0.6,
+        1
+      ],
+      "font": "mono-bold",
+      "min_size": 8,
+      "max_size": 48
+    }
+  ]
+}
